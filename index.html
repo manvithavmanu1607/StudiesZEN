@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>StudyZen - Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>StudyZen</h2>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#subjects">Subjects</a>
+            <a href="#tasks">My Tasks</a>
+            <a href="#deadlines">Deadlines</a>
+        </nav>
+
+        <p class="sidebar-note">Stay focused. Keep learning.</p>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Welcome to StudyZen!</h1>
+                <p>Organize your studies and achieve your goals.</p>
+            </div>
+            <div class="date" id="today"></div>
+        </header>
+
+        <section id="dashboard">
+            <h2>Dashboard</h2>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Tasks</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <p id="pendingTasks">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="subjects">
+            <h2>My Subjects</h2>
+
+            <form id="subjectForm">
+                <input
+                    type="text"
+                    id="subjectInput"
+                    placeholder="Enter subject name"
+                    required
+                >
+                <button type="submit">Add Subject</button>
+            </form>
+
+            <div id="subjectList" class="subject-list"></div>
+        </section>
+
+        <section id="tasks">
+            <h2>My Tasks</h2>
+
+            <form id="taskForm">
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter task name"
+                    required
+                >
+
+                <select id="taskSubject" required>
+                    <option value="">Select subject</option>
+                </select>
+
+                <select id="taskPriority">
+                    <option value="High">High Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+                <input type="date" id="taskDate" required>
+
+                <button type="submit">Add Task</button>
+            </form>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search tasks..."
+            >
+
+            <div class="filters">
+                <button type="button" onclick="filterTasks('All')">All</button>
+                <button type="button" onclick="filterTasks('Pending')">Pending</button>
+                <button type="button" onclick="filterTasks('Completed')">Completed</button>
+            </div>
+
+            <div id="taskList"></div>
+        </section>
+
+        <section id="deadlines">
+            <h2>Upcoming Deadlines</h2>
+            <div id="deadlineList"></div>
+        </section>
+
+        <footer>
+            <p>Made with StudyZen | Study Smart, Stay Organized</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
